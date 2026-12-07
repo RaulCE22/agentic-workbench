@@ -56,11 +56,63 @@ Los estándares, skills, esqueletos y validadores están publicados según REQ-0
 
 **Objetivo:** facilitar la revisión de cambios y el aislamiento del trabajo.
 
-Alcance propuesto:
-- Historial de commits y comparación de ramas.
-- Diferencias por archivo y vistas vinculadas a tareas.
-- Gestión controlada de ramas y worktrees, con confirmación humana para operaciones mutables.
+Alcance de la entrega actual (solo lectura):
+- Historial de commits y detalle de un commit.
+- Listado de ramas y comparación entre referencias locales.
+- Diff por archivo en la vista Git.
+- Sin operaciones mutables: no se crean, cambian ni eliminan ramas o worktrees.
+
+Pendiente para entregas posteriores:
+- Gestión controlada de ramas y worktrees, con confirmación humana y una decisión de seguridad específica.
 - Integración opcional con Pull Requests si aporta valor al flujo local.
+- Vinculación de diffs o commits con las tareas de los planes.
+
+Requisitos: [REQ-004](../requirements/REQ-004-git-history-and-branch-comparison.md).
+Planes: [Historial de commits y comparación de ramas](../plans/completed/v0-4-git-history-branch-comparison/plan.md).
+
+La entrega de solo lectura está implementada y verificada según REQ-004. La gestión mutable de ramas y worktrees y la integración con Pull Requests siguen pendientes.
+
+## V0.5 — Diff visual en la vista Git
+
+**Objetivo:** entender de un vistazo qué ha cambiado en cada archivo.
+
+Alcance:
+- Vista dividida (antes/después) con eliminaciones en rojo y adiciones en verde.
+- Números de línea, marcas `+`/`-` y aviso para binarios o diffs no reconocidos.
+- Selección de archivo en la comparación sin botón «Ver todo».
+- Solo lectura; sin operaciones mutables ni dependencias nuevas.
+
+Requisitos: [REQ-005](../requirements/REQ-005-diff-visual-dividido.md).
+Planes: [Diff visual dividido](../plans/completed/v0-5-git-diff-visual/plan.md).
+
+## V0.6 — Versiones plegables en el estado del proyecto
+
+**Objetivo:** priorizar la versión más reciente y reducir el ruido visual del resumen.
+
+Alcance:
+- Ordenar las versiones del roadmap de más nueva a más antigua.
+- Plegar y desplegar cada versión conservando visibles su título y estado.
+- Abrir por defecto la versión más nueva.
+- Mostrar los hitos sin número de versión después de las versiones, conservando su orden del roadmap.
+- Mantener la mejora en la interfaz, sin cambios de API, contratos ni persistencia.
+
+Requisitos: [REQ-006](../requirements/REQ-006-versiones-plegables-estado-proyecto.md).
+Planes: [Versiones plegables en el estado del proyecto](../plans/completed/v0-6-project-state-versions/plan.md).
+
+## V0.7 — Versión de entrega en el catálogo de requisitos
+
+**Objetivo:** mostrar de un vistazo a qué versión del roadmap pertenece cada requisito.
+
+Alcance:
+- Derivar la versión desde la línea `Requisitos:` del roadmap.
+- Sustituir los botones «Plan» por etiquetas de versión.
+- Mostrar todas las versiones distintas, de más nueva a más antigua.
+- Señalar «Sin versión» cuando el roadmap no declare el requisito.
+- Abrir el roadmap al pulsar la versión.
+- Sin cambios de API, contratos ni persistencia.
+
+Requisitos: [REQ-007](../requirements/REQ-007-version-entrega-catalogo-requisitos.md).
+Planes: [Versión de entrega en el catálogo de requisitos](../plans/active/v0-7-requirement-versions/plan.md).
 
 ## Fuera del alcance actual
 

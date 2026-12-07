@@ -3,10 +3,26 @@ import { serveStatic } from "@hono/node-server/serve-static";
 import { readFile, stat } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { GitStatusSchema, ProjectInputSchema, ProjectStateSchema, RequirementListSchema, FileEntrySchema, FileContentSchema } from "@agentic-workbench/contracts";
+import {
+  BranchListSchema,
+  CommitDetailSchema,
+  CommitLogQuerySchema,
+  CommitLogSchema,
+  CommitParamsSchema,
+  ComparisonQuerySchema,
+  ComparisonSchema,
+  FileContentSchema,
+  FileDiffQuerySchema,
+  FileDiffSchema,
+  FileEntrySchema,
+  GitStatusSchema,
+  ProjectInputSchema,
+  ProjectStateSchema,
+  RequirementListSchema,
+} from "@agentic-workbench/contracts";
 import { listDirectory, readProjectFile } from "./files.js";
 import { listMarkdown } from "./documents.js";
-import { getGitStatus } from "./git.js";
+import { compareRefs, getCommitDetail, getCommitLog, getFileDiff, getGitStatus, listBranches } from "./git.js";
 import { readProjectState } from "./project-state.js";
 import { addProject, getProject, listProjects, removeProject, selectProject } from "./store.js";
 
@@ -113,6 +129,44 @@ app.get("/api/projects/:id/features", async (context) => {
 app.get("/api/projects/:id/git", async (context) => {
   try { return context.json(GitStatusSchema.parse(await getGitStatus(await getProject(context.req.param("id"))))); }
   catch (error) { return context.json({ error: message(error) }, 400); }
+});
+app.get("/api/projects/:id/git/commits", async (context) => {
+  const query = CommitLogQuerySchema.safeParse(context.req.query());
+  if (!query.success) return context.json({ error: "La paginación del historial no es válida." }, 400);
+  try {
+    const project = await getProject(context.req.param("id"));
+    return context.json(CommitLogSchema.parse(await getCommitLog(project, query.data)));
+  } catch (error) { return context.json({ error: message(error) }, 400); }
+});
+app.get("/api/projects/:id/git/commits/:sha", async (context) => {
+  const params = CommitParamsSchema.safeParse({ sha: context.req.param("sha") });
+  if (!params.success) return context.json({ error: "El identificador del commit no es válido." }, 400);
+  try {
+    const project = await getProject(context.req.param("id"));
+    return context.json(CommitDetailSchema.parse(await getCommitDetail(project, params.data.sha)));
+  } catch (error) { return context.json({ error: message(error) }, 400); }
+});
+app.get("/api/projects/:id/git/branches", async (context) => {
+  try {
+    const project = await getProject(context.req.param("id"));
+    return context.json(BranchListSchema.parse(await listBranches(project)));
+  } catch (error) { return context.json({ error: message(error) }, 400); }
+});
+app.get("/api/projects/:id/git/compare", async (context) => {
+  const query = ComparisonQuerySchema.safeParse(context.req.query());
+  if (!query.success) return context.json({ error: "Indica dos referencias locales válidas." }, 400);
+  try {
+    const project = await getProject(context.req.param("id"));
+    return context.json(ComparisonSchema.parse(await compareRefs(project, query.data.base, query.data.head)));
+  } catch (error) { return context.json({ error: message(error) }, 400); }
+});
+app.get("/api/projects/:id/git/file", async (context) => {
+  const query = FileDiffQuerySchema.safeParse(context.req.query());
+  if (!query.success) return context.json({ error: "Indica la ruta de un archivo modificado." }, 400);
+  try {
+    const project = await getProject(context.req.param("id"));
+    return context.json(FileDiffSchema.parse(await getFileDiff(project, query.data.path)));
+  } catch (error) { return context.json({ error: message(error) }, 400); }
 });
 
 const webDist = fileURLToPath(new URL("../../web/dist/", import.meta.url));

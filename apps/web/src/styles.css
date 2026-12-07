@@ -1121,6 +1121,10 @@ button{
 .changed-files,.diff-panel{
   padding:15px
 }
+.changed-file-list{
+  overflow-x:auto;
+  padding-bottom:2px
+}
 .changed-file{
   height:34px;
   border-top:1px solid #242f3b;
@@ -1130,6 +1134,11 @@ button{
   font:10px 'DM Mono',monospace;
   color:#adb8c6
 }
+.changed-file-list .changed-file,
+.commit-detail-files .changed-file{
+  width:max-content;
+  min-width:100%
+}
 .changed-file:first-of-type{
   margin-top:8px
 }
@@ -1137,7 +1146,7 @@ button{
   width:25px;
   color:#d8ae71
 }
-.diff-panel pre{
+.diff-panel pre,.commit-diff{
   max-height:290px;
   overflow:auto;
   white-space:pre-wrap;
@@ -1148,6 +1157,386 @@ button{
   border-radius:5px;
   padding:12px;
   margin:13px 0 0
+}
+.diff-view{
+  display:grid;
+  gap:12px;
+  margin-top:13px
+}
+.diff-file{
+  border:1px solid #26313e;
+  border-radius:6px;
+  overflow:hidden;
+  background:#101720
+}
+.diff-file-header{
+  display:flex;
+  align-items:center;
+  gap:8px;
+  padding:7px 10px;
+  border-bottom:1px solid #26313e;
+  background:#161e28
+}
+.diff-file-header code{
+  flex:1;
+  min-width:0;
+  overflow-x:auto;
+  white-space:nowrap;
+  font:9px 'DM Mono',monospace;
+  color:#d8e0e9
+}
+.diff-status{
+  flex:none;
+  padding:2px 5px;
+  border:1px solid #303b48;
+  border-radius:4px;
+  background:#1b232d;
+  color:#9aa7b5;
+  font-size:8px;
+  letter-spacing:.4px;
+  text-transform:uppercase
+}
+.diff-status.added{
+  border-color:#2d5a3a;
+  background:#17301f;
+  color:#8fe0a8
+}
+.diff-status.deleted{
+  border-color:#5c2f33;
+  background:#331a1c;
+  color:#ff9c9c
+}
+.diff-status.modified{
+  border-color:#564b36;
+  background:#2c271c;
+  color:#e2c488
+}
+.diff-scroll{
+  overflow:auto
+}
+.diff-table{
+  width:100%;
+  border-collapse:collapse;
+  table-layout:fixed;
+  font:9px/1.6 'DM Mono',monospace;
+  tab-size:2
+}
+.diff-col-gutter{
+  width:18px
+}
+.diff-table thead th{
+  padding:5px 8px;
+  border-bottom:1px solid #26313e;
+  background:#121923;
+  color:#748295;
+  font:8px 'DM Mono',monospace;
+  letter-spacing:.5px;
+  text-align:left
+}
+.diff-hunk-row td{
+  padding:4px 8px;
+  border-top:1px solid #26313e;
+  border-bottom:1px solid #26313e;
+  background:#131c27;
+  color:#8fb4e2;
+  font-size:8px;
+  white-space:pre-wrap
+}
+.diff-gutter{
+  background:#0f151d;
+  color:#5f6b7a;
+  text-align:center;
+  user-select:none
+}
+.diff-cell{
+  padding:0 8px;
+  vertical-align:top
+}
+.diff-line-content{
+  display:flex;
+  gap:8px;
+  align-items:flex-start
+}
+.diff-line-number{
+  flex:none;
+  width:30px;
+  color:#5f6b7a;
+  text-align:right;
+  user-select:none
+}
+.diff-line-text{
+  flex:1;
+  min-width:0;
+  white-space:pre-wrap;
+  overflow-wrap:anywhere
+}
+.diff-cell.remove{
+  background:rgba(255,90,90,.12);
+  color:#ffb3b3
+}
+.diff-cell.add{
+  background:rgba(90,220,130,.12);
+  color:#b3f0c4
+}
+.diff-cell.context{
+  color:#aab6c4
+}
+.diff-cell.empty{
+  background:#0f151d
+}
+.diff-binary{
+  padding:12px;
+  color:#9aa7b5;
+  font-size:10px
+}
+.diff-truncated{
+  padding:8px 10px;
+  border-top:1px solid #4a3f2d;
+  background:#221e17;
+  color:#e2c488;
+  font:8px 'DM Mono',monospace
+}
+.git-tabs{
+  display:flex;
+  flex-wrap:wrap;
+  gap:6px;
+  padding:0 0 10px;
+  border-bottom:1px solid #242d3a
+}
+.git-tab{
+  height:31px;
+  padding:0 12px;
+  border:1px solid transparent;
+  border-radius:6px;
+  background:transparent;
+  color:#8b98a8;
+  font:9px 'DM Mono',monospace;
+  letter-spacing:.5px;
+  cursor:pointer
+}
+.git-tab:hover{
+  background:#1a2330;
+  color:#e8edf4
+}
+.git-tab.active{
+  border-color:#3b4d36;
+  background:#1d271c;
+  color:#c3f46b
+}
+.git-section{
+  display:grid;
+  gap:13px
+}
+.git-two-column{
+  grid-template-columns:minmax(260px,1fr) minmax(0,1.4fr)
+}
+button.changed-file{
+  width:100%;
+  border:0;
+  border-top:1px solid #242f3b;
+  background:transparent;
+  text-align:left;
+  cursor:pointer
+}
+button.changed-file:hover{
+  background:#1a2330
+}
+.changed-file.selected{
+  background:#1d271c;
+  color:#d9f0b4
+}
+.changed-file>span{
+  flex:1;
+  white-space:nowrap
+}
+.commit-list-panel,.commit-detail-panel,.branch-list-panel,.compare-panel{
+  padding:15px
+}
+.commit-list{
+  margin-top:8px;
+  max-height:430px;
+  overflow:auto
+}
+.commit-list.compact{
+  max-height:220px
+}
+.commit-row{
+  width:100%;
+  border:0;
+  border-top:1px solid #242f3b;
+  background:transparent;
+  display:flex;
+  align-items:center;
+  gap:10px;
+  padding:9px 6px;
+  text-align:left;
+  cursor:pointer
+}
+.commit-row:hover{
+  background:#1a2330
+}
+.commit-row.selected{
+  background:#1d271c
+}
+.commit-row.static{
+  cursor:default
+}
+.commit-row.static:hover{
+  background:transparent
+}
+.commit-hash{
+  min-width:58px;
+  font:9px 'DM Mono',monospace;
+  color:#d8ae71
+}
+.commit-copy{
+  display:grid;
+  gap:3px;
+  min-width:0
+}
+.commit-copy b{
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+  font-size:10px;
+  font-weight:600;
+  color:#d8e0e9
+}
+.commit-copy small{
+  font:8px 'DM Mono',monospace;
+  color:#7e8b9a
+}
+.pagination{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  margin-top:10px;
+  padding-top:10px;
+  border-top:1px solid #242f3b
+}
+.pagination span{
+  font:8px 'DM Mono',monospace;
+  color:#7e8b9a
+}
+.pagination button:disabled{
+  color:#4f5b6a;
+  cursor:default
+}
+.commit-detail-heading{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-top:8px
+}
+.commit-detail-heading div{
+  display:grid;
+  gap:4px
+}
+.commit-detail-heading small{
+  font:8px 'DM Mono',monospace;
+  color:#7e8b9a;
+  letter-spacing:.8px
+}
+.commit-detail-heading b{
+  font:11px 'DM Mono',monospace;
+  color:#d8e0e9
+}
+.commit-detail-heading>span{
+  font:8px 'DM Mono',monospace;
+  color:#8b98a8
+}
+.commit-detail-message{
+  margin:10px 0;
+  font-size:11px;
+  color:#c7d2dc
+}
+.commit-detail-files{
+  margin-top:6px;
+  overflow-x:auto;
+  padding-bottom:2px
+}
+.branch-row{
+  min-height:36px;
+  border-top:1px solid #242f3b;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  font:10px 'DM Mono',monospace;
+  color:#adb8c6
+}
+.branch-row:first-of-type{
+  margin-top:8px
+}
+.branch-mark{
+  color:#88b6ff
+}
+.branch-name{
+  flex:1;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap
+}
+.branch-current{
+  padding:2px 5px;
+  border:1px solid #3b4d36;
+  border-radius:4px;
+  background:#20291f;
+  color:#94bb74;
+  font-size:8px
+}
+.compare-form{
+  display:grid;
+  grid-template-columns:1fr 1fr auto;
+  gap:8px;
+  align-items:end;
+  margin-top:10px
+}
+.compare-form label{
+  display:grid;
+  gap:5px;
+  font:8px 'DM Mono',monospace;
+  color:#7e8b9a;
+  letter-spacing:.6px
+}
+.compare-form input{
+  height:31px;
+  min-width:0;
+  padding:0 8px;
+  border:1px solid #2a3543;
+  border-radius:5px;
+  background:#101720;
+  color:#d8e0e9;
+  font:9px 'DM Mono',monospace
+}
+.compare-form input:focus{
+  outline:none;
+  border-color:#4b5f3a
+}
+.compare-form .primary-button{
+  height:31px;
+  font-size:9px
+}
+.compare-form .primary-button:disabled{
+  opacity:.45;
+  cursor:default
+}
+.compare-result{
+  margin-top:13px
+}
+.compare-heading{
+  margin-bottom:8px;
+  font:9px 'DM Mono',monospace;
+  color:#8b98a8
+}
+.compare-heading b{
+  color:#d8e0e9
+}
+@media (max-width:900px){
+  .git-two-column,.compare-form{
+    grid-template-columns:1fr
+  }
 }
 .git-empty{
   min-height:230px;
@@ -1443,7 +1832,14 @@ button{
   padding:0;
   cursor:pointer
 }
-.plan-link{
+.feature-versions{
+  display:flex;
+  align-items:center;
+  justify-content:flex-end;
+  flex-wrap:wrap;
+  gap:6px
+}
+.version-link{
   border:1px solid #354331;
   background:#20291f;
   color:#bbdc93;
@@ -1453,8 +1849,17 @@ button{
   white-space:nowrap;
   cursor:pointer
 }
-.plan-link:hover{
+.version-link:hover{
   background:#2b3828
+}
+.version-link:focus-visible{
+  outline:2px solid #9bbd72;
+  outline-offset:1px
+}
+.version-empty{
+  color:#7d8a9a;
+  font-size:9px;
+  white-space:nowrap
 }
 .project-state-page{
   display:grid;
@@ -1471,20 +1876,66 @@ button{
   color:#e0f3c3
 }
 .milestone-card{
-  padding:20px;
+  padding:0;
   display:grid;
-  gap:14px
+  gap:0;
+  overflow:hidden
 }
-.milestone-heading,.state-plan-heading{
+.milestone-title{
+  margin:0;
+  font:inherit
+}
+.milestone-toggle{
+  width:100%;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:18px 20px;
+  border:0;
+  background:transparent;
+  color:inherit;
+  cursor:pointer;
+  text-align:left;
+  font:inherit
+}
+.milestone-toggle:hover{
+  background:#232821
+}
+.milestone-toggle:focus-visible{
+  outline:2px solid #9bbd72;
+  outline-offset:-2px
+}
+.milestone-toggle-copy{
+  display:grid;
+  gap:5px;
+  flex:1;
+  min-width:0
+}
+.milestone-name{
+  color:#eef1e7;
+  font-size:18px;
+  font-weight:700;
+  line-height:1.25
+}
+.milestone-chevron{
+  width:16px;
+  color:#9da596;
+  font-size:13px;
+  text-align:center
+}
+.milestone-body{
+  display:grid;
+  gap:14px;
+  padding:0 20px 20px
+}
+.milestone-body[hidden]{
+  display:none
+}
+.state-plan-heading{
   display:flex;
   align-items:center;
   justify-content:space-between;
   gap:12px
-}
-.milestone-heading h2{
-  margin:5px 0 0;
-  font-size:18px;
-  color:#eef1e7
 }
 .milestone-objective{
   margin:0;
@@ -1593,7 +2044,8 @@ button{
   font-size:10px
 }
 @media(max-width:650px){
-  .milestone-card{padding:14px}
-  .milestone-heading h2{font-size:16px}
+  .milestone-toggle{padding:14px}
+  .milestone-body{padding:0 14px 14px}
+  .milestone-name{font-size:16px}
   .state-task-list li{flex-wrap:wrap;padding:7px 0}
 }

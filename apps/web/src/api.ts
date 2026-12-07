@@ -1,7 +1,12 @@
 import {
+  BranchListSchema,
+  CommitDetailSchema,
+  CommitLogSchema,
+  ComparisonSchema,
   DocumentSchema,
   ErrorSchema,
   FileContentSchema,
+  FileDiffSchema,
   FileEntrySchema,
   GitStatusSchema,
   ProjectSchema,
@@ -35,4 +40,9 @@ export const api = {
   features: (id: string) => request(projectUrl(id, "features"), RequirementListSchema),
   state: (id: string) => request(projectUrl(id, "state"), ProjectStateSchema),
   git: (id: string) => request(projectUrl(id, "git"), GitStatusSchema),
+  commits: (id: string, offset: number, limit = 50) => request(`${projectUrl(id, "git/commits")}?offset=${offset}&limit=${limit}`, CommitLogSchema),
+  commit: (id: string, sha: string) => request(`${projectUrl(id, "git/commits")}/${encodeURIComponent(sha)}`, CommitDetailSchema),
+  branches: (id: string) => request(projectUrl(id, "git/branches"), BranchListSchema),
+  compare: (id: string, base: string, head: string) => request(`${projectUrl(id, "git/compare")}?base=${encodeURIComponent(base)}&head=${encodeURIComponent(head)}`, ComparisonSchema),
+  fileDiff: (id: string, path: string) => request(`${projectUrl(id, "git/file")}?path=${encodeURIComponent(path)}`, FileDiffSchema),
 };
